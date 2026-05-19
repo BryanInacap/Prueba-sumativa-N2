@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetCare | Clínica Veterinaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-oscuro: #226652;
+      --verde-claro: #7ec3a3;
+      --azul-claro: #d8edf5;
+      --gris-claro: #f6f8f9;
+      --texto: #14232f;
+      --fondo: #ffffff;
+      --radio: 18px;
+      --transicion: 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--texto);
+      background: var(--gris-claro);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e6ecf0;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem;
+      color: var(--verde-oscuro);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--texto);
+      font-weight: 500;
+    }
+
+    .nav-links a.cta {
+      padding: 0.75rem 1.25rem;
+      background: var(--verde-oscuro);
+      color: #fff;
+      border-radius: 999px;
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: grid;
+      align-items: center;
+      position: relative;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(34,101,82,0.7), rgba(34,101,82,0.7)), url('https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 48, 39, 0.35);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .hero a.button {
+      display: inline-block;
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform var(--transicion), background var(--transicion);
+    }
+
+    .hero a.button:hover {
+      background: #98d7b7;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title span {
+      display: inline-block;
+      color: var(--verde-claro);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    .services-grid,
+    .specialties-grid,
+    .team-grid,
+    .testimonials-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-card,
+    .specialty-card,
+    .team-card,
+    .testimonial-card {
+      background: #fff;
+      border-radius: var(--radio);
+      padding: 1.8rem;
+      box-shadow: 0 18px 40px rgba(18, 44, 63, 0.08);
+      transition: transform var(--transicion), box-shadow var(--transicion);
+    }
+
+    .service-card:hover,
+    .specialty-card:hover,
+    .team-card:hover,
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(18, 44, 63, 0.12);
+    }
+
+    .service-icon,
+    .specialty-icon,
+    .team-avatar,
+    .testimonial-avatar {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      background: var(--azul-claro);
+      color: var(--verde-oscuro);
+      border-radius: 18px;
+      margin-bottom: 1rem;
+      font-size: 1.75rem;
+    }
+
+    .service-card h3,
+    .specialty-card h3,
+    .team-card h3,
+    .testimonial-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    .team-card p,
+    .testimonial-card p,
+    .service-card p,
+    .specialty-card p {
+      color: #4e6370;
+    }
+
+    .specialties-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .team-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .testimonial-card {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .testimonial-header {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .testimonial-avatar {
+      border-radius: 50%;
+      width: 58px;
+      height: 58px;
+      font-size: 1.5rem;
+    }
+
+    .testimonial-meta {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .testimonial-meta span {
+      color: #6a7b88;
+      font-size: 0.95rem;
+    }
+
+    .testimonial-rating {
+      color: #f0b126;
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--verde-oscuro);
+      color: #f1f8f6;
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links,
+    .footer-contact {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: #daf4e6;
+      text-decoration: none;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    @media (max-width: 900px) {
+      .services-grid,
+      .specialties-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hero {
+        min-height: 60vh;
+      }
+
+      .hero-content {
+        padding: 3rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">VetCare</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#tienda">Tienda</a></li>
+          <li><a href="registro.html" class="cta">Registrarse</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content container">
+        <p>Clínica especializada en el cuidado integral de tus mascotas.</p>
+        <h1>VetCare - Cuidamos con amor y responsabilidad</h1>
+        <p>Atendemos a tu perro, gato, ave o mascota exótica con tratamientos modernos y un equipo humano que inspira confianza.</p>
+        <a href="registro.html" class="button">Regístrate ahora</a>
+      </div>
+    </section>
+
+    <section id="servicios" class="container">
+      <div class="section-title">
+        <span>Servicios</span>
+        <h2>Atención veterinaria completa</h2>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">🩺</div>
+          <h3>Consultas Médicas y Diagnóstico</h3>
+          <p>Evaluamos la salud de tu mascota con exámenes precisos y diagnósticos personalizados. Nuestro equipo detecta y trata afecciones a tiempo.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">🧑‍⚕️</div>
+          <h3>Cirugía y Recuperación</h3>
+          <p>Realizamos procedimientos quirúrgicos seguros acompañados de un plan de recuperación con seguimiento constante y cuidados especializados.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">💉</div>
+          <h3>Vacunación y Desparasitación</h3>
+          <p>Protegemos a tus animales con protocolos de inmunización y desparasitación adaptados a su edad, especie y estilo de vida.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">✂️</div>
+          <h3>Grooming y Estética</h3>
+          <p>Ofrecemos baños terapéuticos, corte de pelo y cuidado de uñas en un ambiente relajado para que tu mascota luzca y se sienta mejor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="especialidades" class="container">
+      <div class="section-title">
+        <span>Especialidades</span>
+        <h2>Atendemos a diversas especies</h2>
+      </div>
+      <div class="specialties-grid">
+        <article class="specialty-card">
+          <div class="specialty-icon">🐶</div>
+          <h3>Pequeños animales</h3>
+          <p>Atención experta para perros y gatos, con servicios de control de peso, nutrición y terapias preventivas para mantener su bienestar.</p>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-icon">🦜</div>
+          <h3>Aves y animales exóticos</h3>
+          <p>Contamos con experiencia en aves, reptiles y pequeños exóticos. Damos tratamientos cuidadosos y programas de cuidado especializados.</p>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-icon">🐰</div>
+          <h3>Animales de granja y conejos</h3>
+          <p>Ofrecemos atención a animales de granja y conejos con servicios de prevención, manejo veterinario y asesoría en alimentación saludable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-title">
+        <span>Nuestro Equipo</span>
+        <h2>Profesionales comprometidos</h2>
+      </div>
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-avatar">👩‍⚕️</div>
+          <h3>Dr. Martín Rojas</h3>
+          <p>Veterinario general con especialidad en diagnóstico interno y cuidado preventivo para mascotas familiares.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar">👩‍🔬</div>
+          <h3>Dra. Ana Silva</h3>
+          <p>Experta en cirugía y recuperación, dedicada a brindar procedimientos precisos y un seguimiento afectuoso durante cada etapa.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar">👨‍🎓</div>
+          <h3>M.V. Luis Herrera</h3>
+          <p>Especialista en medicina de animales exóticos y aves, comprometido con tratamientos respetuosos y educación para los dueños.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-title">
+        <span>Testimonios</span>
+        <h2>Opiniones de nuestros clientes</h2>
+      </div>
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">🐕</div>
+            <div class="testimonial-meta">
+              <h3>María Gómez</h3>
+              <span>Dueña de Luna, perra</span>
+            </div>
+          </div>
+          <p>"El equipo de VetCare nos dio confianza desde la primera visita. Luna recibió una atención cálida y profesional. Muy recomendados."</p>
+          <div class="testimonial-rating">★★★★★</div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">🐱</div>
+            <div class="testimonial-meta">
+              <h3>José Pérez</h3>
+              <span>Dueño de Mina, gata</span>
+            </div>
+          </div>
+          <p>"Excelente servicio y seguimiento. El diagnóstico fue claro y la atención a Mina fue considerada en todo momento."</p>
+          <div class="testimonial-rating">★★★★★</div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">🦜</div>
+            <div class="testimonial-meta">
+              <h3>Claudia Ruiz</h3>
+              <span>Dueña de Kiwi, ave</span>
+            </div>
+          </div>
+          <p>"Me encantó la paciencia con la que trataron a Kiwi. El personal conoce muy bien animales exóticos y transmite tranquilidad."</p>
+          <div class="testimonial-rating">★★★★★</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tienda" class="container">
+      <div class="section-title">
+        <span>Tienda</span>
+        <h2>Accesorios y productos recomendados</h2>
+      </div>
+      <p style="text-align:center; max-width:760px; margin:0 auto; color:#4e6370;">Pronto tendrás acceso a una tienda con alimentos, suplementos y productos veterinarios seleccionados para el bienestar de tus pets.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-logo">VetCare</div>
+        <p>Clínica veterinaria dedicada al cuidado integral de mascotas con enfoque en salud preventiva y familiar.</p>
+      </div>
+      <div class="footer-contact">
+        <div>
+          <strong>Horarios:</strong>
+          <p>Lun - Vie: 8:00 - 19:00 | Sáb: 9:00 - 14:00</p>
+        </div>
+        <div>
+          <strong>Contacto:</strong>
+          <p>Email: contacto@vetcare.com</p>
+          <p>Teléfono: +56 9 1234 5678</p>
+          <p>WhatsApp: +56 9 8765 4321</p>
+        </div>
+        <div class="social-links">
+          <a href="#">F</a>
+          <a href="#">I</a>
+          <a href="#">W</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 VetCare. Todos los derechos reservados.</div>
+  </footer>
+</body>
+</html>

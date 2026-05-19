@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro VetCare | Clínica Veterinaria</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --primary: #2a6f9e;
+      --secondary: #ff9f1c;
+      --text: #172b4d;
+      --border: #d1d9e6;
+      --shadow: 0 10px 25px rgba(23, 43, 77, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #eef4fb 0%, #f8fbff 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 2rem 1rem 0;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      letter-spacing: -0.03em;
+    }
+
+    .page-header p {
+      margin: 0.5rem auto 1.5rem;
+      max-width: 720px;
+      color: #4b5d7a;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto 2rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      display: grid;
+      gap: 1.6rem;
+    }
+
+    .section-card {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #f8fbff;
+    }
+
+    .section-card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .two-column {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three-column {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .small-input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .inline-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .inline-group > label {
+      margin-bottom: 0;
+    }
+
+    .checkbox-group,
+    .radio-group {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .checkbox-group label,
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      padding-top: 0.5rem;
+    }
+
+    button,
+    .link-button {
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0.95rem 1.8rem;
+    }
+
+    button[type='submit'] {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(42, 111, 158, 0.22);
+    }
+
+    button[type='reset'] {
+      background: #e8eef6;
+      color: var(--text);
+    }
+
+    .link-button {
+      background: transparent;
+      color: var(--primary);
+      text-decoration: underline;
+      padding: 0.95rem 1rem;
+    }
+
+    .counter {
+      font-size: 0.9rem;
+      color: #5b6c86;
+      text-align: right;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .two-column,
+      .three-column {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Registro de cliente y mascota</h1>
+    <p>Completa el formulario para registrar al dueño y su mascota en el sistema de VetCare.</p>
+  </header>
+
+  <main class="container">
+    <form id="registroForm" novalidate>
+      <section class="section-card" aria-labelledby="datos-dueno-title">
+        <h2 id="datos-dueno-title">Sección A — Datos del Dueño</h2>
+        <div class="form-grid two-column">
+          <div class="field-group">
+            <label for="dueno-nombre">Nombre completo</label>
+            <input id="dueno-nombre" name="dueno-nombre" type="text" required placeholder="Nombre y apellido">
+          </div>
+          <div class="field-group">
+            <label for="dueno-fecha">Fecha de nacimiento</label>
+            <input id="dueno-fecha" name="dueno-fecha" type="date" required>
+          </div>
+          <div class="field-group">
+            <label for="dueno-dni">DNI</label>
+            <input id="dueno-dni" name="dueno-dni" type="text" required placeholder="DNI sin puntos">
+          </div>
+          <div class="field-group">
+            <label for="dueno-email">Correo electrónico</label>
+            <input id="dueno-email" name="dueno-email" type="email" required placeholder="correo@ejemplo.com">
+          </div>
+          <div class="field-group">
+            <label for="dueno-email-confirm">Confirmar correo electrónico</label>
+            <input id="dueno-email-confirm" name="dueno-email-confirm" type="email" required placeholder="Repite tu correo">
+          </div>
+          <div class="field-group">
+            <label for="dueno-password">Contraseña</label>
+            <input id="dueno-password" name="dueno-password" type="password" required placeholder="Mínimo 8 caracteres">
+          </div>
+          <div class="field-group">
+            <label for="dueno-password-confirm">Confirmar contraseña</label>
+            <input id="dueno-password-confirm" name="dueno-password-confirm" type="password" required placeholder="Repite la contraseña">
+          </div>
+          <div class="field-group">
+            <label for="dueno-telefono">Teléfono de contacto</label>
+            <input id="dueno-telefono" name="dueno-telefono" type="tel" required placeholder="(011) 1234-5678">
+          </div>
+          <div class="field-group">
+            <label for="dueno-direccion">Dirección del domicilio</label>
+            <input id="dueno-direccion" name="dueno-direccion" type="text" required placeholder="Calle, número, piso, dpto">
+          </div>
+          <div class="field-group">
+            <label for="dueno-localidad">Localidad</label>
+            <input id="dueno-localidad" name="dueno-localidad" type="text" required placeholder="Ciudad o pueblo">
+          </div>
+          <div class="field-group">
+            <label for="dueno-provincia">Provincia</label>
+            <select id="dueno-provincia" name="dueno-provincia" required>
+              <option value="">Selecciona una provincia</option>
+              <option>Buenos Aires</option>
+              <option>Ciudad Autónoma de Buenos Aires</option>
+              <option>Córdoba</option>
+              <option>Santa Fe</option>
+              <option>Mendoza</option>
+              <option>Salta</option>
+              <option>Neuquén</option>
+              <option>Río Negro</option>
+              <option>Jujuy</option>
+              <option>Tucumán</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" aria-labelledby="datos-mascota-title">
+        <h2 id="datos-mascota-title">Sección B — Datos de la Mascota</h2>
+        <div class="form-grid two-column">
+          <div class="field-group">
+            <label for="mascota-nombre">Nombre de la mascota</label>
+            <input id="mascota-nombre" name="mascota-nombre" type="text" required placeholder="Nombre de la mascota">
+          </div>
+          <div class="field-group">
+            <label for="mascota-especie">Especie</label>
+            <select id="mascota-especie" name="mascota-especie" required>
+              <option value="">Selecciona una especie</option>
+              <option>Perro</option>
+              <option>Gato</option>
+              <option>Ave</option>
+              <option>Conejo</option>
+              <option>Reptil</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field-group hidden" id="especie-otro-group">
+            <label for="mascota-especie-otro">Especificar otra especie</label>
+            <input id="mascota-especie-otro" name="mascota-especie-otro" type="text" placeholder="Describe la especie">
+          </div>
+          <div class="field-group">
+            <label for="mascota-raza">Raza</label>
+            <input id="mascota-raza" name="mascota-raza" type="text" required placeholder="Raza o tipo">
+          </div>
+          <fieldset class="field-group">
+            <legend>Sexo</legend>
+            <div class="radio-group">
+              <label><input type="radio" name="mascota-sexo" value="Macho" required> Macho</label>
+              <label><input type="radio" name="mascota-sexo" value="Hembra"> Hembra</label>
+            </div>
+          </fieldset>
+          <div class="field-group">
+            <label for="mascota-fecha">Fecha de nacimiento de la mascota</label>
+            <input id="mascota-fecha" name="mascota-fecha" type="date" required>
+          </div>
+          <div class="field-group">
+            <label for="mascota-color">Color o descripción física</label>
+            <input id="mascota-color" name="mascota-color" type="text" placeholder="Color, manchas, características">
+          </div>
+          <div class="checkbox-group">
+            <label><input id="mascota-castrada" name="mascota-castrada" type="checkbox"> Castrada o esterilizada</label>
+            <label><input id="mascota-microchip" name="mascota-microchip" type="checkbox"> Tiene microchip</label>
+          </div>
+          <div class="field-group hidden" id="microchip-group">
+            <label for="mascota-chip-numero">Número de microchip</label>
+            <input id="mascota-chip-numero" name="mascota-chip-numero" type="text" placeholder="Ingresa número de chip">
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="mascota-alergias">Alergias o condiciones médicas conocidas</label>
+            <textarea id="mascota-alergias" name="mascota-alergias" maxlength="250" placeholder="Describe alergias, intolerancias o afecciones (opcional)"></textarea>
+            <div class="counter"><span id="contador-alergias">0</span>/250 caracteres</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" aria-labelledby="preferencias-title">
+        <h2 id="preferencias-title">Sección C — Preferencias de Atención</h2>
+        <div class="form-grid two-column">
+          <fieldset class="field-group">
+            <legend>Servicios de interés</legend>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="servicio" value="Consulta general"> Consulta general</label>
+              <label><input type="checkbox" name="servicio" value="Vacunacion"> Vacunación</label>
+              <label><input type="checkbox" name="servicio" value="Cirugia"> Cirugía</label>
+              <label><input type="checkbox" name="servicio" value="Grooming"> Grooming</label>
+              <label><input type="checkbox" name="servicio" value="Internacion"> Internación</label>
+              <label><input type="checkbox" name="servicio" value="Tienda online"> Tienda online</label>
+            </div>
+          </fieldset>
+          <fieldset class="field-group">
+            <legend>Turno preferido</legend>
+            <div class="radio-group">
+              <label><input type="radio" name="turno" value="Mañana" required> Mañana</label>
+              <label><input type="radio" name="turno" value="Tarde"> Tarde</label>
+              <label><input type="radio" name="turno" value="Indistinto"> Indistinto</label>
+            </div>
+          </fieldset>
+          <div class="field-group">
+            <label for="veterinario-preferido">Veterinario preferido</label>
+            <select id="veterinario-preferido" name="veterinario-preferido" required>
+              <option value="">Selecciona una opción</option>
+              <option>Sin preferencia</option>
+              <option>Dr. Lucas Belmonte</option>
+              <option>Dra. Valentina Ríos</option>
+              <option>Dr. Nicolás Herrera</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="frecuencia-visitas">Frecuencia estimada de visitas</label>
+            <select id="frecuencia-visitas" name="frecuencia-visitas" required>
+              <option value="">Selecciona frecuencia</option>
+              <option>Primera vez</option>
+              <option>Mensual</option>
+              <option>Cada 3 meses</option>
+              <option>Según necesidad</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="como-nos-conocio">¿Cómo nos conoció?</label>
+            <select id="como-nos-conocio" name="como-nos-conocio" required>
+              <option value="">Selecciona una opción</option>
+              <option>Redes sociales</option>
+              <option>Recomendación</option>
+              <option>Búsqueda web</option>
+              <option>Paso por el local</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" aria-labelledby="confirmacion-title">
+        <h2 id="confirmacion-title">Sección D — Confirmación</h2>
+        <div class="form-grid two-column">
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="observaciones">Observaciones adicionales</label>
+            <textarea id="observaciones" name="observaciones" maxlength="300" placeholder="Déjanos tus comentarios o requisitos especiales"></textarea>
+            <div class="counter"><span id="contador-observaciones">0</span>/300 caracteres</div>
+          </div>
+          <div class="checkbox-group" style="grid-column: 1 / -1;">
+            <label><input type="checkbox" name="recordatorios" value="si"> Acepta recibir recordatorios de turnos por correo electrónico</label>
+            <label><input type="checkbox" name="terminos" required> Acepta los <a href="terminos.html" target="_blank">Términos y Condiciones</a></label>
+            <label><input type="checkbox" name="privacidad" required> Acepta la Política de Privacidad</label>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit">Crear cuenta</button>
+        <button type="reset">Limpiar</button>
+        <a class="link-button" href="index.html">Volver al inicio</a>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const especieSelect = document.getElementById('mascota-especie');
+    const especieOtroGroup = document.getElementById('especie-otro-group');
+    const especieOtroInput = document.getElementById('mascota-especie-otro');
+    const microchipCheckbox = document.getElementById('mascota-microchip');
+    const microchipGroup = document.getElementById('microchip-group');
+    const microchipInput = document.getElementById('mascota-chip-numero');
+    const alergiasTextarea = document.getElementById('mascota-alergias');
+    const observacionesTextarea = document.getElementById('observaciones');
+    const alergiasCounter = document.getElementById('contador-alergias');
+    const observacionesCounter = document.getElementById('contador-observaciones');
+
+    function toggleEspecieOtro() {
+      const isOther = especieSelect.value === 'Otro';
+      especieOtroGroup.classList.toggle('hidden', !isOther);
+      especieOtroInput.required = isOther;
+      if (!isOther) {
+        especieOtroInput.value = '';
+      }
+    }
+
+    function toggleMicrochip() {
+      const hasChip = microchipCheckbox.checked;
+      microchipGroup.classList.toggle('hidden', !hasChip);
+      microchipInput.required = hasChip;
+      if (!hasChip) {
+        microchipInput.value = '';
+      }
+    }
+
+    function updateCounter(textarea, counter) {
+      counter.textContent = textarea.value.length;
+    }
+
+    especieSelect.addEventListener('change', toggleEspecieOtro);
+    microchipCheckbox.addEventListener('change', toggleMicrochip);
+    alergiasTextarea.addEventListener('input', () => updateCounter(alergiasTextarea, alergiasCounter));
+    observacionesTextarea.addEventListener('input', () => updateCounter(observacionesTextarea, observacionesCounter));
+
+    document.getElementById('registroForm').addEventListener('reset', () => {
+      setTimeout(() => {
+        especieOtroGroup.classList.add('hidden');
+        microchipGroup.classList.add('hidden');
+        especieOtroInput.required = false;
+        microchipInput.required = false;
+        alergiasCounter.textContent = '0';
+        observacionesCounter.textContent = '0';
+      }, 0);
+    });
+  </script>
+</body>
+</html>

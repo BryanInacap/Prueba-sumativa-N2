@@ -1,0 +1,82 @@
+/* Paleta de colores: transmitir salud y confianza */
+:root{
+	--verde-primario: #2e8b57; /* verde mar */
+	--verde-claro: #8fbc8f;   /* verde claro */
+	--azul-primario: #1877c9; /* azul confianza */
+	--blanco: #ffffff;
+	--gris-claro: #f5f7fa;
+}
+
+/* Fuentes: una para títulos y otra para cuerpo (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@300;400;600&display=swap');
+
+/* Reset ligero */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background:var(--gris-claro);
+	color:#222;
+	line-height:1.45;
+}
+
+/* Tipografía para títulos */
+h1,h2,h3,h4,h5{font-family:'Montserrat', 'Inter', sans-serif;color:var(--verde-primario)}
+
+/* Hero con imagen y superposición semitransparente */
+.hero{
+	position:relative;
+	background-size:cover;
+	background-position:center;
+	min-height:60vh;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding:3rem 1rem;
+	color:var(--blanco);
+}
+.hero::before{
+	/* superposición semitransparente para legibilidad */
+	content:"";
+	position:absolute;inset:0;
+	background:linear-gradient(rgba(6,57,112,0.45), rgba(46,139,87,0.45));
+	pointer-events:none;
+}
+.hero .hero-content{position:relative;z-index:1;max-width:1000px;text-align:center}
+.hero h1{font-size:clamp(1.8rem,4vw,3.2rem);margin-bottom:0.5rem}
+.hero p{font-size:clamp(1rem,2.2vw,1.2rem)}
+
+/* Tarjetas de servicios/especialidades */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;padding:2rem}
+.card{
+	background:var(--blanco);
+	border-radius:10px;
+	padding:1.25rem;
+	box-shadow:0 6px 18px rgba(20,30,50,0.06);
+	transition:transform 260ms ease, box-shadow 260ms ease;
+	display:flex;flex-direction:column;gap:0.5rem;
+}
+.card:hover{
+	transform:translateY(-6px) scale(1.01);
+	box-shadow:0 14px 30px rgba(20,30,50,0.12);
+}
+
+/* Botones y elementos destacados */
+.btn{
+	display:inline-block;padding:0.6rem 1rem;border-radius:8px;background:var(--azul-primario);color:var(--blanco);text-decoration:none;font-weight:600
+}
+.muted{color:#556}
+
+/* Layout responsivo: en móviles todo en columna */
+.container{max-width:1200px;margin:0 auto;padding:1rem}
+.row{display:flex;gap:1rem}
+.col{flex:1}
+
+@media (max-width:760px){
+	.row{flex-direction:column}
+	.hero{min-height:45vh;padding:2rem 1rem}
+	.cards{padding:1rem}
+}
+
+/* Accesibilidad: foco visible */
+:focus{outline:3px solid color-mix(in srgb, var(--azul-primario) 55%, transparent);outline-offset:2px}
